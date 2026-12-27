@@ -13,7 +13,7 @@ import {
 
 const router = express.Router();
 
-function importPreview(parsedFileContents, userId) {
+async function importPreview(parsedFileContents, userId) {
   const previewExpenses = [];
   for (let i = 0; i < parsedFileContents.length; i++) {
     const parsedRow = parsedFileContents[i];
@@ -24,7 +24,7 @@ function importPreview(parsedFileContents, userId) {
       checkCategoriesInput(parsedRow.categories),
       userId,
     );
-    if (!expense.valid()) {
+    if (!(await expense.valid())) {
       return i + 2;
     }
     previewExpenses.push(expense);
@@ -52,7 +52,7 @@ router.post('/', requireUser, async (req, res, next) => {
       return res.status(400).send(parsedFileContents);
     }
     if (req.query.mode === ImportMode.PREVIEW) {
-      const previewExpenses = importPreview(parsedFileContents, req.user._id);
+      const previewExpenses = await importPreview(parsedFileContents, req.user._id);
       if (Number.isInteger(previewExpenses)) {
         return res.status(400).send(previewExpenses);
       }

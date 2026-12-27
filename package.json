@@ -9,13 +9,16 @@
         "lint": "eslint .",
         "preview": "vite preview"
     },
+    "engines": {
+        "node": "26.x"
+    },
     "dependencies": {
         "bcrypt": "^6.0.0",
-        "connect-mongo": "^5.1.0",
+        "connect-mongo": "^6.0.0",
         "dotenv": "^17.0.1",
         "express": "^5.1.0",
         "express-session": "^1.18.1",
-        "mongoose": "^8.16.1",
+        "mongoose": "^9.13.6",
         "react": "^19.2.1",
         "react-dom": "^19.2.1",
         "react-router": "^8.3.0",

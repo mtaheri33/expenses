@@ -34,8 +34,16 @@ expenseSchema.methods.objectForJson = function () {
     userId: this.user._id.toString(),
   };
 };
-expenseSchema.methods.valid = function () {
-  return this.validateSync() === undefined;
+expenseSchema.methods.valid = async function () {
+  try {
+    await this.validate();
+    return true;
+  } catch (error) {
+    if (error instanceof mongoose.Error.ValidationError) {
+      return false;
+    }
+    throw error;
+  }
 };
 const Expense = mongoose.model('Expense', expenseSchema);
 
@@ -161,7 +169,7 @@ function expenseBelongsToUser(expense, user) {
 }
 
 async function update(id, update) {
-  return await Expense.findByIdAndUpdate(id, update, { new: true });
+  return await Expense.findByIdAndUpdate(id, update, { returnDocument: 'after' });
 };
 
 async function deleteExpense(id) {
